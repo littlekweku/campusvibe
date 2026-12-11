@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Campus Vibe</title>
+  <meta name="description" content="Ghanaian university and college student network." />
+  <meta name="theme-color" content="#081426" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Georgia&family=Merriweather:wght@700;900&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <section id="auth-gate-shell" class="auth-gate">
+    <div class="auth-card">
+      <div class="auth-brand-row">
+        <div class="brand-mark">CV</div>
+        <div>
+          <h1>Campus Vibe</h1>
+          <p>Ghanaian Universities &amp; Colleges</p>
+        </div>
+      </div>
+
+      <div class="auth-switch-strip">
+        <span id="auth-switch-prompt">New here? Create your single student account.</span>
+        <button type="button" id="auth-toggle-btn" class="auth-link-btn">Already registered? Sign in</button>
+      </div>
+
+      <div id="auth-error-box" class="auth-error" hidden></div>
+
+      <form id="signup-form" class="form-grid" novalidate>
+        <div class="field-group">
+          <label for="su-name">Full Name *</label>
+          <input id="su-name" class="input-control" type="text" placeholder="Kwame Mensah" required />
+        </div>
+
+        <div class="field-group">
+          <label for="su-email">School Email *</label>
+          <input id="su-email" class="input-control" type="email" placeholder="kmensah@st.ug.edu.gh" required />
+        </div>
+
+        <div class="field-group">
+          <label for="su-campus">University / College *</label>
+          <select id="su-campus" class="select-control" required></select>
+        </div>
+
+        <div class="field-group">
+          <label for="su-prog">Programme *</label>
+          <input id="su-prog" class="input-control" type="text" placeholder="BSc. Biochemistry" required />
+        </div>
+
+        <div class="form-two-col">
+          <div class="field-group">
+            <label for="su-adm-year">Admission Year *</label>
+            <select id="su-adm-year" class="select-control" required></select>
+          </div>
+          <div class="field-group">
+            <label for="su-grad-year">Graduation Year</label>
+            <input id="su-grad-year" class="input-control" type="number" min="2020" max="2035" value="2028" />
+          </div>
+        </div>
+
+        <div class="form-two-col">
+          <div class="field-group">
+            <label for="su-hall">Hall / Hostel *</label>
+            <input id="su-hall" class="input-control" type="text" placeholder="Commonwealth" required />
+          </div>
+          <div class="field-group">
+            <label for="su-handle">Handle *</label>
+            <input id="su-handle" class="input-control" type="text" placeholder="@kwame_gh" required />
+          </div>
+        </div>
+
+        <div class="form-two-col">
+          <div class="field-group">
+            <label for="su-pin">PIN / Password (4+ chars) *</label>
+            <input id="su-pin" class="input-control" type="password" placeholder="4+ characters" required />
+          </div>
+          <div class="field-group">
+            <label for="su-phone">Phone (Optional)</label>
+            <input id="su-phone" class="input-control" type="tel" placeholder="+233 24 000 0000" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Create Account</button>
+
+        <div class="auth-switch-strip" style="margin-bottom:0;">
+          <span>Already registered on this device?</span>
+          <button type="button" id="auth-toggle-btn-bottom" class="auth-link-btn">Sign in</button>
+        </div>
+      </form>
+
+      <form id="signin-form" class="form-grid" novalidate hidden>
+        <div class="field-group">
+          <label for="si-email">Email or Handle *</label>
+          <input id="si-email" class="input-control" type="text" placeholder="kmensah@st.ug.edu.gh or @kwame_gh" required />
+        </div>
+
+        <div class="field-group">
+          <label for="si-pin">PIN / Password *</label>
+          <input id="si-pin" class="input-control" type="password" placeholder="Enter PIN or password" required />
+        </div>
+
+        <button type="submit" class="btn-primary">Sign In</button>
+
+        <div class="auth-switch-strip" style="margin-bottom:0;">
+          <span>No account yet?</span>
+          <button type="button" id="auth-back-signup-btn" class="auth-link-btn">Create account</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-wrap" hidden>
+    <header class="top-header">
+      <div class="header-top-row">
+        <div class="header-brand-left">
+          <div class="brand-mark">CV</div>
+          <div>
+            <h1>Campus Vibe</h1>
+            <p id="sync-status-label">Offline-first student network</p>
+          </div>
+        </div>
+        <div id="active-student-badge" class="student-badge">@student</div>
+      </div>
+
+      <div id="shared-filter-bar" class="filter-row">
+        <input id="global-search-input" class="input-control" type="search" placeholder="Search events, halls, courses, swaps..." />
+        <select id="global-campus-select" class="select-control"></select>
+      </div>
+    </header>
+
+    <main>
+      <section id="view-feed" class="view-panel">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>Campus Event Feed</h2>
+              <p class="panel-sub">Save offline passes, react, filter active/free events, or post.</p>
+            </div>
+            <div class="action-btn-group">
+              <span id="feed-count-pill" class="count-pill">0 events</span>
+              <button type="button" id="toggle-post-event-btn" class="btn-teal">+ Post</button>
+            </div>
+          </div>
+
+          <div id="category-chips" class="category-chips"></div>
+
+          <div class="quick-filter-strip">
+            <button type="button" id="filter-active-only-btn" class="btn-ghost active">Active Only</button>
+            <button type="button" id="filter-free-only-btn" class="btn-ghost">Free Entry</button>
+            <button type="button" id="sync-queue-btn" class="btn-ghost">Sync Queue (0)</button>
+          </div>
+
+          <form id="new-event-form" class="vibe-module" hidden>
+            <div class="vibe-module-head">
+              <h3 class="vibe-module-title">New Event</h3>
+              <button type="button" id="close-post-event-btn" class="btn-ghost">Cancel</button>
+            </div>
+            <div class="inline-form-grid">
+              <input id="ev-title" class="input-control" type="text" placeholder="Title *" required />
+              <select id="ev-cat" class="select-control">
+                <option value="Parties & Nightlife">Parties &amp; Nightlife</option>
+                <option value="Tech & Hackathons">Tech &amp; Hackathons</option>
+                <option value="Sports & Fitness">Sports &amp; Fitness</option>
+                <option value="Academic & Seminars">Academic &amp; Seminars</option>
+                <option value="Culture & Arts">Culture &amp; Arts</option>
+              </select>
+              <select id="ev-campus" class="select-control"></select>
+            </div>
+            <div class="inline-form-grid">
+              <input id="ev-venue" class="input-control" type="text" placeholder="Venue *" required />
+              <input id="ev-date" class="input-control" type="text" placeholder="Time (e.g. Fri, 8 PM)" required />
+              <input id="ev-entry" class="input-control" type="text" placeholder="Entry (e.g. Free)" />
+            </div>
+            <div class="inline-form-grid">
+              <input id="ev-slot" class="input-control" type="text" placeholder="Slot tag (e.g. Fri 20:00-23:00)" />
+              <select id="ev-ttl" class="select-control">
+                <option value="12">Expires in 12h</option>
+                <option value="24" selected>Expires in 24h</option>
+                <option value="72">Expires in 3 days</option>
+                <option value="168">Expires in 7 days</option>
+              </select>
+            </div>
+            <div class="field-group" style="margin-bottom:8px;">
+              <textarea id="ev-desc" class="textarea-control" rows="2" placeholder="Details..."></textarea>
+            </div>
+            <button type="submit" class="btn-teal">Publish</button>
+          </form>
+
+          <div id="events-container" class="event-list"></div>
+        </div>
+      </section>
+
+      <section id="view-vibe" class="view-panel" hidden>
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>Vibe Board</h2>
+              <p class="panel-sub">Lost &amp; Found, Vibes, Ride Split, Lights &amp; Water, Signal, Swaps &amp; Drops.</p>
+            </div>
+          </div>
+
+          <div class="vibe-module">
+            <div class="vibe-module-head">
+              <h3 class="vibe-module-title">Lost &amp; Found (24h, &lt;= 60 B)</h3>
+              <span id="lf-preview-bytes" class="byte-tag">0 / 60 B</span>
+            </div>
+            <div class="inline-form-grid">
+              <select id="lf-kind" class="select-control">
+                <option value="F">Found</option>
+                <option value="L">Lost</option>
+              </select>
+              <input id="lf-item" class="input-control" type="text" placeholder="Item (e.g. Student ID)" />
+              <input id="lf-spot" class="input-control" type="text" placeholder="Spot (e.g. Balme)" />
+            </div>
+            <div class="composer-footer-row">
+              <span></span>
+              <button type="button" id="lf-add-btn" class="btn-teal">Post Alert</button>
+            </div>
+            <div id="lf-list" class="status-strip"></div>
+          </div>
+
+          <div class="vibe-module">
+            <div class="vibe-module-head">
+              <h3 class="vibe-module-title">Vibe Check-Ins (12h)</h3>
+              <span class="byte-tag">LIVE</span>
+            </div>
+            <div class="inline-form-grid">
+              <input id="vibe-text" class="input-control" type="text" placeholder="What's happening around campus?" style="grid-column: span 2;" />
+              <select id="vibe-mood" class="select-control">
+                <option value="🔥 Lit">🔥 Lit</option>
+                <option value="📚 Grinding">📚 Grinding</option>
+                <option value="🌧️ Chilled">🌧️ Chilled</option>
+                <option value="⚡ Urgent">⚡ Urgent</option>
+              </select>
+            </div>
+            <div class="composer-footer-row">
+              <span></span>
+              <button type="button" id="vibe-post-btn" class="btn-teal">Drop Vibe</button>
+            </div>
+            <div id="vibe-list" class="status-strip"></div>
+          </div>
+
+          <div class="vibe-module">
+            <div class="vibe-module-head">
+              <h3 class="vibe-module-title">Ride Split (12h)</h3>
+              <span class="byte-tag">RIDES</span>
+            </div>
+            <div class="inline-form-grid">
+              <input id="ride-from" class="input-control" type="text" placeholder="From" />
+              <input id="ride-to" class="input-control" type="text" placeholder="To" />
+              <input id="ride-seats" class="input-control" type="number" min="1" max="15" placeholder="Seats" />
+            </div>
+            <div class="composer-footer-row">
+              <input id="ride-fare" class="input-control" type="text" placeholder="Share (e.g. GHS 15)" style="max-width:200px;" />
+              <button type="button" id="ride-add-btn" class="btn-teal">Post Ride</button>
+            </div>
+            <div id="ride-list" class="status-strip"></div>
+          </div>
+
+          <div class="vibe-module">
+            <div class="vibe-module-head">
+              <h3 class="vibe-module-title">Lights &amp; Water</h3>
+              <span class="byte-tag">&lt; 0.02 KB</span>
+            </div>
+            <div id="utilities-grid" class="utility-grid"></div>
+          </div>
+
+          <div class="vibe-module">
+            <div class="vibe-module-head">
+              <h3 class="vibe-module-title">Wi-Fi &amp; Network Signal</h3>
+              <span class="byte-tag">&lt; 20 B</span>
+            </div>
+            <div id="net-pulse-grid" class="utility-grid"></div>
+          </div>
+
+          <div class="vibe-module">
+            <div class="vibe-module-head">
+              <h3 class="vibe-module-title">Swap &amp; Barter (&lt;= 50 B)</h3>
+              <span id="swap-preview-bytes" class="byte-tag">0 / 50 B</span>
+            </div>
+            <div class="inline-form-grid">
+              <input id="swap-have" class="input-control" type="text" placeholder="Have" />
+              <input id="swap-want" class="input-control" type="text" placeholder="Want" />
+              <input id="swap-hall" class="input-control" type="text" placeholder="Hall" />
+            </div>
+            <div class="composer-footer-row">
+              <span></span>
+              <button type="button" id="swap-add-btn" class="btn-teal">Post Swap</button>
+            </div>
+            <div id="swap-list" class="status-strip"></div>
+          </div>
+
+          <div class="vibe-module" style="margin-bottom:0;">
+            <div class="vibe-module-head">
+              <h3 class="vibe-module-title">Past Questions &amp; Slides Drop (&lt;= 45 B)</h3>
+              <span id="drop-preview-bytes" class="byte-tag">0 / 45 B</span>
+            </div>
+            <div class="inline-form-grid">
+              <input id="drop-course" class="input-control" type="text" placeholder="Course" />
+              <input id="drop-item" class="input-control" type="text" placeholder="Material" />
+              <input id="drop-spot" class="input-control" type="text" placeholder="Spot" />
+            </div>
+            <div class="composer-footer-row">
+              <span></span>
+              <button type="button" id="drop-add-btn" class="btn-teal">Post Drop</button>
+            </div>
+            <div id="drop-list" class="status-strip"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-saved" class="view-panel" hidden>
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>Saved Offline Passes</h2>
+              <p class="panel-sub">Bookmarked events stored locally with schedule conflict alerts.</p>
+            </div>
+            <span id="saved-count-pill" class="count-pill">0 saved</span>
+          </div>
+          <div id="saved-events-container" class="event-list"></div>
+        </div>
+      </section>
+
+      <section id="view-chat" class="view-panel" hidden>
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>Lounge Chat</h2>
+              <p class="panel-sub">Quick student messages.</p>
+            </div>
+            <button type="button" id="clear-chat-btn" class="btn-ghost">Clear</button>
+          </div>
+          <div id="chat-messages" class="chat-box"></div>
+          <form id="chat-form" class="composer-footer-row">
+            <input id="chat-input" class="input-control" type="text" placeholder="Type a message..." style="flex:1 1 180px;" required />
+            <button type="submit" class="btn-teal">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="view-profile" class="view-panel" hidden>
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>Profile</h2>
+              <p class="panel-sub">Single student account on this device.</p>
+            </div>
+            <div class="action-btn-group">
+              <button type="button" id="toggle-edit-profile-btn" class="btn-ghost">Edit</button>
+              <button type="button" id="sign-out-btn" class="btn-ghost">Sign Out</button>
+            </div>
+          </div>
+
+          <div id="profile-details" class="profile-kv"></div>
+
+          <form id="edit-profile-form" class="vibe-module" hidden>
+            <div class="vibe-module-head">
+              <h3 class="vibe-module-title">Update Profile</h3>
+              <button type="button" id="cancel-edit-profile-btn" class="btn-ghost">Cancel</button>
+            </div>
+            <div class="inline-form-grid">
+              <input id="ep-prog" class="input-control" type="text" placeholder="Programme (e.g. Biochemistry)" />
+              <input id="ep-hall" class="input-control" type="text" placeholder="Hall / Hostel" />
+              <input id="ep-grad" class="input-control" type="number" min="2020" max="2035" placeholder="Grad Year" />
+            </div>
+            <div class="inline-form-grid">
+              <input id="ep-phone" class="input-control" type="tel" placeholder="Phone" />
+            </div>
+            <button type="submit" class="btn-teal">Save Changes</button>
+          </form>
+
+          <div class="action-btn-group" style="margin-bottom:10px;">
+            <button type="button" id="export-backup-btn" class="btn-ghost">Export JSON Backup</button>
+            <button type="button" id="import-backup-btn" class="btn-ghost">Import JSON Backup</button>
+            <input id="import-backup-file" type="file" accept="application/json,.json" hidden />
+          </div>
+
+          <div class="action-btn-group">
+            <button type="button" id="reset-demo-btn" class="btn-ghost">Reset Seed Events</button>
+            <button type="button" id="clear-saved-btn" class="btn-ghost">Clear Saved</button>
+            <button type="button" id="unhide-posts-btn" class="btn-ghost">Unhide Posts</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav id="bottom-nav" class="bottom-nav" hidden>
+    <button type="button" class="nav-btn active" data-view="feed"><span>🗓️</span><span>Feed</span></button>
+    <button type="button" class="nav-btn" data-view="vibe"><span>⚡</span><span>Vibe</span></button>
+    <button type="button" class="nav-btn" data-view="saved"><span>🔖</span><span>Saved</span></button>
+    <button type="button" class="nav-btn" data-view="chat"><span>💬</span><span>Chat</span></button>
+    <button type="button" class="nav-btn" data-view="profile"><span>👤</span><span>Profile</span></button>
+  </nav>
+
+  <div id="public-profile-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pub-profile-title">
+      <div class="panel-head" style="margin-bottom:10px;">
+        <div>
+          <h3 id="pub-profile-title">Student Profile</h3>
+          <p class="panel-sub">Public handle &amp; name only.</p>
+        </div>
+        <button type="button" id="close-pub-profile-btn" class="btn-ghost">Close</button>
+      </div>
+      <div id="public-profile-body" class="profile-kv" style="margin-bottom:0;"></div>
+    </div>
+  </div>
+
+  <div id="toast-banner" class="toast-banner" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

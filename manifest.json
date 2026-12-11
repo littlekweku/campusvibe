@@ -1,0 +1,17 @@
+{
+  "name": "Campus Vibe",
+  "short_name": "Campus Vibe",
+  "description": "Ghanaian university and college student network.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#081426",
+  "theme_color": "#081426",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23081426'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%2314b8a6' font-family='Georgia,serif' font-size='58' font-weight='900'%3ECV%3C/text%3E%3C/svg%3E",
+      "sizes": "128x128",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
