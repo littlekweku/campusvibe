@@ -416,7 +416,7 @@
     const remaining = [];
     for (const item of state.syncQueue) {
       try {
-        const res = await fetch(`${API_BASE}/api/events`, {
+        const res = await fetch(`$https://campusvibe-7w1j.onrender.com/api/events`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(item)
@@ -1207,9 +1207,9 @@
     if (!navigator.onLine) return;
       try {
         const [evRes, vbRes, chRes] = await Promise.all([
-          fetch(`${API_BASE}/api/events`),
-          fetch(`${API_BASE}/api/vibes`),
-          fetch(`${API_BASE}/api/chat`)
+          fetch(`$https://campusvibe-7w1j.onrender.com/api/events`),
+          fetch(`$https://campusvibe-7w1j.onrender.com/api/vibes`),
+          fetch(`$https://campusvibe-7w1j.onrender.com/api/chat`)
         ]);
       if (evRes.ok) {
         const data = await evRes.json();
