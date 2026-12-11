@@ -5,7 +5,7 @@ from collections import defaultdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
-DB_URL = os.environ.get("DATABASE_URL", "").strip()
+DB_URL = os.environ.get("postgresql://postgres:mrokyereWthem%24ney@db.qtgurptxccpbcsdwelme.supabase.co:5432/postgres", "").strip()
 FALLBACK_EVENTS = []
 FALLBACK_VIBES = []
 FALLBACK_CHAT = []
